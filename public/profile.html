@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile | Shevolution</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("img.png") center/cover no-repeat fixed;
+      margin: 0; padding: 0;
+    }
+
+    .popup-box {
+      max-width: 1200px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .popup-box:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    }
+
+    .header {
+      background: #333; color: #fff;
+      padding: 20px; text-align: center;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    .section {
+      background: #fff; border-radius: 8px;
+      padding: 20px; margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-weight: bold; font-size: 20px;
+      margin-bottom: 10px;
+      color: #ec4498;
+    }
+
+    .profile-pic {
+      width: 100px; height: 100px;
+      border-radius: 50%; object-fit: cover;
+    }
+
+    .details-input {
+      width: 100%; max-width: 400px;
+      padding: 8px; margin: 5px 0 15px;
+      border: 1px solid #ddd; border-radius: 4px;
+    }
+
+    .save-btn, .logout-btn {
+      background: #c63bdc; color: #fff;
+      border: none; padding: 10px 20px;
+      border-radius: 5px; cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .logout-btn {
+      background: #ec4498;
+    }
+
+    .months-container {
+      display: flex; overflow-x: auto;
+      gap: 20px; padding: 10px;
+    }
+
+    .month {
+      min-width: 250px; background: #fff;
+      border-radius: 8px; padding: 10px;
+    }
+
+    .month-title {
+      text-align: center; font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .activity-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 2px; font-size: 10px;
+    }
+
+    .weekday { text-align: center; }
+
+    .activity-graph {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .activity-cell {
+      width: 30px; height: 30px;
+      background: #e0e0e0; border-radius: 4px;
+      font-size: 10px; text-align: center;
+      line-height: 30px; cursor: pointer;
+    }
+
+    .activity-cell.period-day { background: #ec2d67; }
+    .activity-cell.predicted-day { background: #f8b5d7; }
+    .activity-cell.empty { background: transparent; cursor: default; }
+
+    .footer {
+      text-align: center; padding: 15px; margin-top: 40px; color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-box">
+    <div class="header">My Profile</div>
+
+    <!-- About You Section -->
+    <div class="section">
+      <div class="section-title">👤 About You</div>
+      <img id="profileImage" src="profile.svg" alt="Profile Picture" class="profile-pic"/><br><br>
+
+      <label>Email:</label><br>
+      <input type="email" id="email" class="details-input" placeholder="Enter your email"><br>
+
+      <label>Phone:</label><br>
+      <input type="tel" id="phone" class="details-input" placeholder="Enter your phone number"><br>
+
+      <label>Number of Period Days per Cycle:</label><br>
+      <input type="number" id="cycleDays" class="details-input" placeholder="e.g., 5"><br>
+
+      <label>Upload Profile Photo:</label><br>
+      <input type="file" id="profilePicInput" accept="image/*" class="details-input"><br>
+
+      <button class="save-btn" onclick="saveDetails()">Save Details</button>
+    </div>
+
+    <!-- Period Tracker -->
+    <div class="section">
+      <div class="section-title">📅 Period Track (Full Year)</div>
+      <p>Click a day to mark your period start. It will auto-predict your next period in baby pink. Each cycle is saved in your history.</p>
+      <div class="months-container" id="monthsContainer"></div>
+    </div>
+
+    <!-- Logout Button -->
+    <div style="text-align:center;">
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="footer">&copy; 2025 Shevolution. All rights reserved.</div>
+
+  <script>
+    const today = new Date();
+    const year = today.getFullYear();
+    const months = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const monthsContainer = document.getElementById('monthsContainer');
+
+    // Render months
+    months.forEach((monthName, monthIdx) => {
+      const monthDiv = document.createElement('div');
+      monthDiv.className = 'month';
+
+      const title = document.createElement('div');
+      title.className = 'month-title';
+      title.textContent = `${monthName} ${year}`;
+      monthDiv.appendChild(title);
+
+      const weekdays = document.createElement('div');
+      weekdays.className = 'activity-weekdays';
+      ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(day => {
+        const w = document.createElement('div');
+        w.className = 'weekday';
+        w.textContent = day;
+        weekdays.appendChild(w);
+      });
+      monthDiv.appendChild(weekdays);
+
+      const graph = document.createElement('div');
+      graph.className = 'activity-graph';
+
+      const firstDay = new Date(year, monthIdx, 1).getDay();
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'activity-cell empty';
+        graph.appendChild(emptyCell);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'activity-cell';
+        cell.textContent = d;
+        cell.dataset.date = `${year}-${monthIdx+1}-${d}`;
+        cell.addEventListener('click', () => markPeriod(new Date(year, monthIdx, d)));
+        graph.appendChild(cell);
+      }
+
+      monthDiv.appendChild(graph);
+      monthsContainer.appendChild(monthDiv);
+    });
+
+    function saveDetails() {
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const cycleDays = parseInt(document.getElementById('cycleDays').value);
+      const picInput = document.getElementById('profilePicInput');
+
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('userPhone', phone);
+      if (cycleDays > 0) localStorage.setItem('userCycleDays', cycleDays);
+
+      if (picInput.files && picInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          localStorage.setItem('profilePic', e.target.result);
+          document.getElementById('profileImage').src = e.target.result;
+        };
+        reader.readAsDataURL(picInput.files[0]);
+      }
+
+      localStorage.setItem('detailsSaved', 'true');
+
+      document.getElementById('email').style.display = 'none';
+      document.getElementById('phone').style.display = 'none';
+      document.getElementById('cycleDays').style.display = 'none';
+      document.getElementById('profilePicInput').style.display = 'none';
+      document.querySelector('.save-btn').style.display = 'none';
+
+      alert('Details saved!');
+    }
+
+    function markPeriod(startDate) {
+      let cycleDays = parseInt(localStorage.getItem('userCycleDays')) || 5;
+
+      let history = JSON.parse(localStorage.getItem('periodsHistory')) || [];
+      history.push({
+        startDate: startDate.toISOString(),
+        cycleLength: cycleDays
+      });
+      localStorage.setItem('periodsHistory', JSON.stringify(history));
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem('periodsHistory')) || [];
+
+      document.querySelectorAll('.activity-cell').forEach(cell => {
+        cell.classList.remove('period-day', 'predicted-day');
+      });
+
+      history.forEach(entry => {
+        const start = new Date(entry.startDate);
+        const cycleLen = entry.cycleLength;
+
+        for (let i = 0; i < cycleLen; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          markCell(d, 'period-day');
+        }
+
+        const lastDay = new Date(start);
+        lastDay.setDate(start.getDate() + cycleLen - 1);
+        const predictStart = new Date(lastDay);
+        predictStart.setDate(lastDay.getDate() + 28);
+
+        for (let i = 0; i < cycleLen; i++) {
+          const d = new Date(predictStart);
+          d.setDate(predictStart.getDate() + i);
+          markCell(d, 'predicted-day');
+        }
+      });
+    }
+
+    function markCell(dateObj, cls) {
+      const selector = `.activity-cell[data-date="${dateObj.getFullYear()}-${dateObj.getMonth()+1}-${dateObj.getDate()}"]`;
+      const cell = document.querySelector(selector);
+      if (cell) cell.classList.add(cls);
+    }
+
+    function logout() {
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    window.onload = function() {
+      if (localStorage.getItem('userEmail')) {
+        document.getElementById('email').value = localStorage.getItem('userEmail');
+      }
+      if (localStorage.getItem('userPhone')) {
+        document.getElementById('phone').value = localStorage.getItem('userPhone');
+      }
+      if (localStorage.getItem('userCycleDays')) {
+        document.getElementById('cycleDays').value = localStorage.getItem('userCycleDays');
+      }
+      if (localStorage.getItem('profilePic')) {
+        document.getElementById('profileImage').src = localStorage.getItem('profilePic');
+      }
+
+      if (localStorage.getItem('detailsSaved') === 'true') {
+        document.getElementById('email').style.display = 'none';
+        document.getElementById('phone').style.display = 'none';
+        document.getElementById('cycleDays').style.display = 'none';
+        document.getElementById('profilePicInput').style.display = 'none';
+        document.querySelector('.save-btn').style.display = 'none';
+      }
+
+      renderHistory();
+    };
+  </script>
+</body>
+</html>

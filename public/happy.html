@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Tummy | Shevolution</title>
+    <script>
+  const token = sessionStorage.getItem('token');
+  document.addEventListener('DOMContentLoaded', () => {
+    const iconsContainer = document.querySelector('.icons');
+    if (!token) {
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <a href="login.html">Login</a>
+      `;
+    } else {
+      const savedProfilePic = localStorage.getItem('profilePic') || 'profile.svg';
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <img src="${savedProfilePic}" alt="Profile" style="width:35px;height:35px;border-radius:50%;cursor:pointer;margin-left:15px;" onclick="window.location.href='profile.html'" />
+      `;
+    }
+  });
+</script>
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 3px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c63bdc;
+            letter-spacing: 1px;
+        }
+
+        .icons a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .icons a:hover {
+            color: #c63bdc;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 80px auto 60px;
+            padding: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .food-item {
+            display: flex;
+            align-items: center;
+            background-color: #b3e08b;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .food-item:hover {
+            transform: scale(1.02);
+        }
+
+        .food-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+            background-color: #fff;
+        }
+
+        .food-details {
+            flex: 1;
+        }
+
+        .food-name {
+            font-weight: bold;
+            font-size: 16px;
+            color: #d75797;
+            margin-bottom: 5px;
+        }
+
+        .food-benefit {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .food-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .food-image {
+                margin-bottom: 10px;
+            }
+        }
+        .header {
+  background-color: #333;
+  color: #c63bdc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+  <div class="logo-title">
+    <img src="icon_she.svg" alt="Shevolution Logo" class="logo">
+    <div class="title">SHEVOLUTION</div>
+  </div>
+  <div class="icons">
+    <!-- Dynamically filled by script -->
+  </div>
+</div>
+
+
+    <div class="content">
+        <h2 style="text-align:center; color:#d75797; margin-bottom: 20px;">Happy Tummy Foods</h2>
+
+        <!-- Food Item Start -->
+        <div class="food-item">
+            <img src="images/darkchoco.jpg" alt="Dark Chocolate" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Dark Chocolate (70%+ cocoa)</div>
+                <div class="food-benefit">Magnesium reduces cramps & uplifts mood.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/banana.jpg" alt="Bananas" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Bananas</div>
+                <div class="food-benefit">Potassium eases bloating & muscle discomfort.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/leafy_greens.jpg" alt="Leafy Greens" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Leafy Greens (Spinach, Kale)</div>
+                <div class="food-benefit">Iron-rich, prevents fatigue.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/oats.jpg" alt="Oats" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Oats</div>
+                <div class="food-benefit">High in fiber & zinc, supports digestion.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/yogurt.jpg" alt="Yogurt" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Yogurt</div>
+                <div class="food-benefit">Probiotics reduce infection risk & soothe digestion.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/nuts_seeds.jpg" alt="Nuts and Seeds" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Nuts & Seeds (Almonds, Flaxseeds, Chia)</div>
+                <div class="food-benefit">Healthy fats for hormonal balance.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/ginger.jpg" alt="Ginger" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Ginger</div>
+                <div class="food-benefit">Anti-inflammatory, relieves nausea & pain.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/turmeric.jpg" alt="Turmeric" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Turmeric</div>
+                <div class="food-benefit">Curcumin reduces inflammation & pain.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/berries.jpg" alt="Berries" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Berries</div>
+                <div class="food-benefit">Antioxidants fight inflammation & boost immunity.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/watermelon.jpg" alt="Watermelon" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Watermelon</div>
+                <div class="food-benefit">Hydrating, eases water retention.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/quinoa.jpg" alt="Quinoa" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Quinoa</div>
+                <div class="food-benefit">Complex carbs, sustained energy.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/lentils.jpg" alt="Lentils & Beans" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Lentils & Beans</div>
+                <div class="food-benefit">Protein & iron for strength.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/fish.jpg" alt="Fish" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Fish (Salmon, Mackerel)</div>
+                <div class="food-benefit">Omega-3s reduce cramps.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/eggs.jpg" alt="Eggs" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Eggs</div>
+                <div class="food-benefit">Protein & healthy fats promote recovery.</div>
+            </div>
+        </div>
+
+
+        <div class="food-item">
+            <img src="images/avocado.jpg" alt="Avocados" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Avocados</div>
+                <div class="food-benefit">Potassium-rich, reduces bloating.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/sweetpotato.jpg" alt="Sweet Potatoes" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Sweet Potatoes</div>
+                <div class="food-benefit">Complex carbs for energy.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/broccoli.jpg" alt="Broccoli" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Broccoli</div>
+                <div class="food-benefit">Fiber & iron boost digestion & strength.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/fennel.jpg" alt="Fennel Seeds" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Fennel Seeds</div>
+                <div class="food-benefit">Reduces bloating & cramps.</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <img src="images/pumpkin_seeds.jpg" alt="Pumpkin Seeds" class="food-image">
+            <div class="food-details">
+                <div class="food-name">Pumpkin Seeds</div>
+                <div class="food-benefit">Magnesium & zinc for muscle relief.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Shevolution. All rights reserved.
+    </div>
+
+</body>
+</html>

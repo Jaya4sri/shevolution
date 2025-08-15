@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Self-Care | Shevolution</title>
+
+ <!-- Place this inside <head> or just before </body> -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = sessionStorage.getItem('token');
+    const savedProfilePic = localStorage.getItem('profilePic') || 'profile.svg';
+    const iconsContainer = document.querySelector('.icons');
+
+    if (token) {
+      // Logged in: show profile icon only
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <img src="${savedProfilePic}" alt="Profile" style="width:35px;height:35px;border-radius:50%;cursor:pointer;margin-left:15px;" onclick="window.location.href='profile.html'" />
+      `;
+    } else {
+      // Not logged in: show Login/Register links
+      iconsContainer.innerHTML = `
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Info</a>
+        <a href="login.html">Login</a>
+      `;
+    }
+  });
+</script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('img.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .header {
+      background-color: #333;
+      color: #c63bdc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 35px;
+      height: 35px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background-color: #fff;
+      padding: 3px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #c63bdc;
+      letter-spacing: 1px;
+    }
+
+    .icons a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .icons a:hover {
+      color: #c63bdc;
+    }
+
+    .welcome-banner {
+      background: #333;
+      color: #fff;
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 40px auto 80px;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background-color: #b3e08b;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: scaleUp 0.6s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s;
+    }
+
+    .popup-box:hover {
+      animation: pulse 1.5s infinite ease-in-out;
+      transform: scale(1.05);
+    }
+
+    .popup-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #d75797;
+      margin-bottom: 10px;
+    }
+
+    .popup-quote {
+      font-family: 'Merriweather', serif;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .popup-button {
+      background-color: #fbfcff;
+      color: #d75797;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+
+    .popup-button:hover {
+      background-color: #b2d8f0;
+      transform: scale(1.1);
+    }
+
+    .popup-button:active {
+      background-color: #777;
+    }
+
+    .footer {
+      background-color: #333;
+      color: #c63bdc;
+      padding: 10px;
+      text-align: center;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+  <div class="logo-title">
+    <img src="icon_she.svg" alt="Shevolution Logo" class="logo">
+    <div class="title">SHEVOLUTION</div>
+  </div>
+  <div class="icons">
+    <!-- Populated by script -->
+  </div>
+</div>
+
+
+  <div class="welcome-banner">
+    <span id="username"></span>
+  </div>
+
+  <div class="grid-container">
+    <div class="popup-box">
+      <div class="popup-title">OMG Happy Tummy</div>
+      <div class="popup-quote">"A nourished body is a resilient body. Honor yourself with mindful choices."</div>
+      <button class="popup-button" onclick="window.location.href='happy.html'">Come Know This</button>
+    </div>
+
+    <div class="popup-box">
+      <div class="popup-title">No No I'm not Good</div>
+      <div class="popup-quote">"True self-care is knowing when to say no, even to tempting things."</div>
+      <button class="popup-button" onclick="window.location.href='notgood.html'">Come Know This</button>
+    </div>
+
+    <div class="popup-box">
+      <div class="popup-title">Ahhh Stress</div>
+      <div class="popup-quote">"Strength isn’t always loud. Sometimes, it’s choosing peace amidst the storm."</div>
+      <button class="popup-button" onclick="window.location.href='stress.html'">Come Know This</button>
+    </div>
+
+    <div class="popup-box">
+      <div class="popup-title">Bye Bye Cramps</div>
+      <div class="popup-quote">"She rises not because life is easy, but because she chooses to care for herself."</div>
+      <button class="popup-button" onclick="window.location.href='cramp.html'">Come Know This</button>
+    </div>
+
+    <div class="popup-box">
+      <div class="popup-title">Mood Change</div>
+      <div class="popup-quote">"You are allowed to pause, to nourish your mind, and to find joy—even today."</div>
+      <button class="popup-button" onclick="window.location.href='mood.html'">Come Know This</button>
+    </div>
+
+    <div class="popup-box">
+      <div class="popup-title">From Us To You</div>
+      <div class="popup-quote">"Your body deserves care, your mind deserves peace, and your heart deserves gentleness—always."</div>
+      <button class="popup-button" onclick="window.location.href='still.html'">Come Know This</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Shevolution. All rights reserved.
+  </div>
+</body>
+</html>

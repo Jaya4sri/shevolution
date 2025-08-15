@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What to Avoid | Shevolution</title>
+   <script>
+  const token = sessionStorage.getItem('token');
+  document.addEventListener('DOMContentLoaded', () => {
+    const iconsContainer = document.querySelector('.icons');
+    if (!token) {
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <a href="login.html">Login</a>
+      `;
+    } else {
+      const savedProfilePic = localStorage.getItem('profilePic') || 'profile.svg';
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <img src="${savedProfilePic}" alt="Profile" style="width:35px;height:35px;border-radius:50%;cursor:pointer;margin-left:15px;" onclick="window.location.href='profile.html'" />
+      `;
+    }
+  });
+</script>
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 3px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c63bdc;
+            letter-spacing: 1px;
+        }
+
+        .icons a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .icons a:hover {
+            color: #c63bdc;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 100px auto 50px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ec4498;
+            margin-bottom: 20px;
+        }
+
+        .avoid-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .avoid-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #ffe6e6;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .avoid-list img {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .header {
+  background-color: #333;
+  color: #c63bdc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-title">
+    <img src="icon_she.svg" alt="Shevolution Logo" class="logo">
+    <div class="title">SHEVOLUTION</div>
+  </div>
+  <div class="icons">
+    <!-- Dynamically filled by script -->
+  </div>
+</div>
+
+
+<div class="content">
+    <h1>What to Avoid During Periods</h1>
+    <ul class="avoid-list">
+        <li><img src="images/coffee.jpg" alt="Coffee"> Coffee - Increases anxiety, disrupts sleep.</li>
+        <li><img src="images/energy.jpg" alt="Energy Drinks"> Energy Drinks - High caffeine worsens cramps.</li>
+        <li><img src="images/salt.jpg" alt="Salt"> Excessive Salt - Causes water retention & bloating.</li>
+        <li><img src="images/chips.jpg" alt="Chips"> Chips & Processed Snacks - Loaded with sodium & unhealthy fats.</li>
+        <li><img src="images/sweet.jpg" alt="Sweets"> Sugary Sweets - Spikes mood swings & energy crashes.</li>
+        <li><img src="images/pastries.jpg" alt="Pastries"> Pastries & Cakes - Refined sugars amplify inflammation.</li>
+        <li><img src="images/meat.jpg" alt="Red Meat"> Red Meat (Excessive) - Prostaglandins worsen cramps.</li>
+        <li><img src="images/fried.jpg" alt="Fried Foods"> Fried Foods - Increases inflammation & bloating.</li>
+        <li><img src="images/alcohol.jpg" alt="Alcohol"> Alcohol - Dehydrates, worsens cramps & fatigue.</li>
+        <li><img src="images/soda.jpg" alt="Soda"> Carbonated Drinks - Causes bloating & digestive discomfort.</li>
+        <li><img src="images/bread.jpg" alt="White Bread"> White Bread & Refined Carbs - Blood sugar spikes & crashes.</li>
+        <li><img src="images/soup.jpg" alt="Canned Soups"> Canned Soups - Hidden sodium content.</li>
+        <li><img src="images/fastfood.jpg" alt="Fast Food"> Fast Food - Low nutritional value, increases bloating.</li>
+        <li><img src="images/pickles.jpg" alt="Pickles"> Pickles - High sodium causes water retention.</li>
+        <li><img src="images/diary.jpg" alt="Dairy"> High-Fat Dairy (Excessive) - Can aggravate cramps in some.</li>
+        <li><img src="images/meat.jpg" alt="Processed Meats"> Processed Meats - Contains sodium & preservatives.</li>
+        <li><img src="images/sweetener.jpg" alt="Sweeteners"> Artificial Sweeteners - May cause bloating & digestive issues.</li>
+        <li><img src="images/darkchoco.jpg" alt="Chocolate"> Excessive Chocolate (Low Cocoa) - High sugar triggers mood swings.</li>
+        <li><img src="images/spicy.jpg" alt="Spicy Foods"> Spicy Foods (for some) - Can irritate the digestive system.</li>
+        <li><img src="images/snacks.jpg" alt="Packaged Snacks"> Packaged Snacks - Preservatives disrupt hormone balance.</li>
+    </ul>
+</div>
+
+<div class="footer">
+    &copy; 2025 Shevolution. All rights reserved.
+</div>
+
+</body>
+</html>

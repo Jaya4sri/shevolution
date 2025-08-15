@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feel-Good Books & Shows | Shevolution</title>
+    <script>
+  const token = sessionStorage.getItem('token');
+  document.addEventListener('DOMContentLoaded', () => {
+    const iconsContainer = document.querySelector('.icons');
+    if (!token) {
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <a href="login.html">Login</a>
+      `;
+    } else {
+      const savedProfilePic = localStorage.getItem('profilePic') || 'profile.svg';
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <img src="${savedProfilePic}" alt="Profile" style="width:35px;height:35px;border-radius:50%;cursor:pointer;margin-left:15px;" onclick="window.location.href='profile.html'" />
+      `;
+    }
+  });
+</script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        .header {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 3px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c63bdc;
+            letter-spacing: 1px;
+        }
+
+        .icons a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .icons a:hover {
+            color: #c63bdc;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ec4498;
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+        }
+
+        .item-title {
+            font-weight: bold;
+            color: #c63bdc;
+            margin-bottom: 5px;
+        }
+
+        .genre {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .header {
+  background-color: #333;
+  color: #c63bdc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-title">
+    <img src="icon_she.svg" alt="Shevolution Logo" class="logo">
+    <div class="title">SHEVOLUTION</div>
+  </div>
+  <div class="icons">
+    <!-- Dynamically filled by script -->
+  </div>
+</div>
+
+
+<div class="content">
+    <h1>Feel-Good Books & Shows</h1>
+    <div class="grid">
+        <div class="item">
+            <img src="images/book1.jpg" alt="The Gifts of Imperfection">
+            <div class="item-title">The Gifts of Imperfection</div>
+            <div class="genre">Self-Development</div>
+        </div>
+        <div class="item">
+            <img src="images/book2.jpg" alt="Milk and Honey">
+            <div class="item-title">Milk and Honey</div>
+            <div class="genre">Poetry</div>
+        </div>
+        <div class="item">
+            <img src="images/book3.jpg" alt="Little Women">
+            <div class="item-title">Little Women</div>
+            <div class="genre">Classic Fiction</div>
+        </div>
+        <div class="item">
+            <img src="images/book4.jpg" alt="Becoming">
+            <div class="item-title">Becoming</div>
+            <div class="genre">Memoir</div>
+        </div>
+        <div class="item">
+            <img src="images/book5.jpg" alt="The Alchemist">
+            <div class="item-title">The Alchemist</div>
+            <div class="genre">Inspirational Fiction</div>
+        </div>
+        <div class="item">
+            <img src="images/book6.jpg" alt="Eat Pray Love">
+            <div class="item-title">Eat Pray Love</div>
+            <div class="genre">Memoir</div>
+        </div>
+        <div class="item">
+            <img src="images/book7.jpg" alt="Big Magic">
+            <div class="item-title">Big Magic</div>
+            <div class="genre">Creativity & Inspiration</div>
+        </div>
+        <div class="item">
+            <img src="images/book8.jpg" alt="Tiny Beautiful Things">
+            <div class="item-title">Tiny Beautiful Things</div>
+            <div class="genre">Advice & Essays</div>
+        </div>
+        <div class="item">
+            <img src="images/book9.jpg" alt="The Book of Joy">
+            <div class="item-title">The Book of Joy</div>
+            <div class="genre">Spirituality</div>
+        </div>
+        <div class="item">
+            <img src="images/book10.jpeg" alt="Braving the Wilderness">
+            <div class="item-title">Braving the Wilderness</div>
+            <div class="genre">Self-Discovery</div>
+        </div>
+
+        <div class="item">
+            <img src="images/show1.webp" alt="Anne with an E">
+            <div class="item-title">Anne with an E</div>
+            <div class="genre">Drama Series</div>
+        </div>
+        <div class="item">
+            <img src="images/show2.jpg" alt="Gilmore Girls">
+            <div class="item-title">Gilmore Girls</div>
+            <div class="genre">Drama/Comedy</div>
+        </div>
+        <div class="item">
+            <img src="images/show3.jpeg" alt="The Intern">
+            <div class="item-title">The Intern</div>
+            <div class="genre">Feel-Good Movie</div>
+        </div>
+        <div class="item">
+            <img src="images/show4.jpeg" alt="Mamma Mia!">
+            <div class="item-title">Mamma Mia!</div>
+            <div class="genre">Musical Comedy</div>
+        </div>
+        <div class="item">
+            <img src="images/show5.jpeg" alt="Pride & Prejudice">
+            <div class="item-title">Pride & Prejudice</div>
+            <div class="genre">Romantic Drama</div>
+        </div>
+        <div class="item">
+            <img src="images/show6.jpeg" alt="Julie & Julia">
+            <div class="item-title">Julie & Julia</div>
+            <div class="genre">Biographical Drama</div>
+        </div>
+        <div class="item">
+            <img src="images/show7.jpeg" alt="Friends">
+            <div class="item-title">Friends</div>
+            <div class="genre">Comedy Series</div>
+        </div>
+        <div class="item">
+            <img src="images/show8.jpeg" alt="The Bold Type">
+            <div class="item-title">The Bold Type</div>
+            <div class="genre">Empowering Drama</div>
+        </div>
+        <div class="item">
+            <img src="images/show9.jpeg" alt="Good Witch">
+            <div class="item-title">Good Witch</div>
+            <div class="genre">Feel-Good Fantasy</div>
+        </div>
+        <div class="item">
+            <img src="images/show10.jpeg" alt="Modern Love">
+            <div class="item-title">Modern Love</div>
+            <div class="genre">Romantic Anthology</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2025 Shevolution. All rights reserved.
+</div>
+
+</body>
+</html>

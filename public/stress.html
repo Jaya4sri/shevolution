@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Relief | Shevolution</title>
+   <script>
+  const token = sessionStorage.getItem('token');
+  document.addEventListener('DOMContentLoaded', () => {
+    const iconsContainer = document.querySelector('.icons');
+    if (!token) {
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <a href="login.html">Login</a>
+      `;
+    } else {
+      const savedProfilePic = localStorage.getItem('profilePic') || 'profile.svg';
+      iconsContainer.innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact.html">Contact Info</a>
+        <img src="${savedProfilePic}" alt="Profile" style="width:35px;height:35px;border-radius:50%;cursor:pointer;margin-left:15px;" onclick="window.location.href='profile.html'" />
+      `;
+    }
+  });
+</script>
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 3px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c63bdc;
+            letter-spacing: 1px;
+        }
+
+        .icons a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .icons a:hover {
+            color: #c63bdc;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 100px auto 50px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ec4498;
+            margin-bottom: 20px;
+        }
+
+        .relief-list {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .relief-list li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #c63bdc;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .header {
+  background-color: #333;
+  color: #c63bdc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-title">
+    <img src="icon_she.svg" alt="Shevolution Logo" class="logo">
+    <div class="title">SHEVOLUTION</div>
+  </div>
+  <div class="icons">
+    <!-- Dynamically filled by script -->
+  </div>
+</div>
+
+
+<div class="content">
+    <h1>User-Friendly Stress Relief Guide</h1>
+    <ul class="relief-list">
+        <li><strong>Deep Breathing:</strong> Slow, steady breathing calms your nervous system instantly.</li>
+        <li><strong>Meditation Apps:</strong> Guided meditations help quiet your mind. Try Headspace or Insight Timer.</li>
+        <li><strong>Light Yoga:</strong> Simple stretches like Child's Pose or Legs Up the Wall ease body tension.</li>
+        <li><strong>Journaling:</strong> Writing down your thoughts helps process emotions without judgment.</li>
+        <li><strong>Gratitude Practice:</strong> List three positive things daily to shift your focus towards the good.</li>
+        <li><strong>Digital Detox:</strong> Reducing screen time gives your mind space to unwind.</li>
+        <li><strong>Calming Music:</strong> Gentle tunes or nature sounds soothe your mood and reduce anxiety.</li>
+        <li><strong>Aromatherapy:</strong> Scents like lavender or chamomile promote relaxation and better sleep.</li>
+        <li><strong>Warm Baths:</strong> A soak with Epsom salts eases body aches and clears your mind.</li>
+        <li><strong>Gentle Walks:</strong> Moving your body outdoors boosts your mood naturally.</li>
+        <li><strong>Hydration:</strong> Drinking enough water prevents dehydration, which worsens stress.</li>
+        <li><strong>Reading:</strong> Get lost in an inspiring or light-hearted book to mentally escape stress.</li>
+        <li><strong>Talk it Out:</strong> Sharing with a trusted friend or family member brings relief.</li>
+        <li><strong>Prioritize Rest:</strong> Say no to extra tasks when needed — your well-being comes first.</li>
+        <li><strong>Watch Light Shows:</strong> Comedies or feel-good shows provide an easy mood boost.</li>
+        <li><strong>Declutter Your Space:</strong> A tidy environment brings mental clarity and calm.</li>
+        <li><strong>Self-Compassion:</strong> Be gentle with yourself — you're doing your best.</li>
+        <li><strong>Visualizations:</strong> Picture a peaceful place — it trains your brain to relax.</li>
+        <li><strong>Sip Herbal Tea:</strong> Warm drinks like chamomile naturally relax your body.</li>
+        <li><strong>Learn to Say "No":</strong> Protect your energy by setting healthy boundaries.</li>
+    </ul>
+</div>
+
+<div class="footer">
+    &copy; 2025 Shevolution. All rights reserved.
+</div>
+
+</body>
+</html>
